@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://w40ydbhdqjuq"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_uaq6j"]
+size = Vector2(30, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_451ga"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.22352941, 1, 1, 1)
+
+[node name="Main" type="Node3D" unique_id=234195633]
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=520048636]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1943975434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.032)
+
+[node name="LeftHand" type="XRController3D" parent="XROrigin3D" unique_id=1731862044]
+tracker = &"left_hand"
+
+[node name="RightHand" type="XRController3D" parent="XROrigin3D" unique_id=50070881]
+tracker = &"right_hand"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1489554046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.066, 0, 0)
+mesh = SubResource("PlaneMesh_uaq6j")
+surface_material_override/0 = SubResource("StandardMaterial3D_451ga")
