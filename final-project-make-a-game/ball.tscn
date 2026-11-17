@@ -1,15 +1,25 @@
 [gd_scene format=3 uid="uid://dtdnvfbn5bgff"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_uaq6j"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0xqwc"]
+friction = 0.5
+bounce = 0.7
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f3bbu"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_451ga"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dqil3"]
 vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
 albedo_color = Color(0, 0, 1, 1)
 
-[node name="Ball" type="Node3D" unique_id=605241537]
+[sub_resource type="SphereMesh" id="SphereMesh_f3bbu"]
+material = SubResource("StandardMaterial3D_dqil3")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=666444995]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015408397, -0.031568646, 0.028069735)
-mesh = SubResource("SphereMesh_uaq6j")
-surface_material_override/0 = SubResource("StandardMaterial3D_f3bbu")
+[node name="Ball" type="RigidBody3D" unique_id=858709991]
+physics_material_override = SubResource("PhysicsMaterial_0xqwc")
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=376107130]
+shape = SubResource("SphereShape3D_451ga")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2121511835]
+mesh = SubResource("SphereMesh_f3bbu")
