@@ -102,5 +102,6 @@ func _on_openxr_pose_recentered() -> void:
 	# This is game implementation dependent.
 	emit_signal("pose_recentered")
 # Called every frame. 'delta' is the elapsed time since the previous frame.
+@warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	pass
