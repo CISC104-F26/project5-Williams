@@ -19,7 +19,9 @@ physics_material_override = SubResource("PhysicsMaterial_0xqwc")
 continuous_cd = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=376107130]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 shape = SubResource("SphereShape3D_451ga")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2121511835]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 mesh = SubResource("SphereMesh_f3bbu")
