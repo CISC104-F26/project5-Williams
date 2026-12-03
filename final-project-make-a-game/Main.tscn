@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" uid="uid://b0vjpabtxh46x" path="res://main.gd" id="1_glv2v"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_uaq6j"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_451ga"]
+size = Vector3(0.1, 0.1, 0.1)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_uaq6j"]
 size = Vector2(30, 30)
 
@@ -25,9 +31,19 @@ rotation_order = 0
 
 [node name="LeftHand" type="XRController3D" parent="XROrigin3D" unique_id=1731862044]
 tracker = &"left_hand"
+show_when_tracked = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/LeftHand" unique_id=295486610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47596875, 0.80949163, -0.3796581)
+mesh = SubResource("BoxMesh_uaq6j")
 
 [node name="RightHand" type="XRController3D" parent="XROrigin3D" unique_id=50070881]
 tracker = &"right_hand"
+show_when_tracked = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightHand" unique_id=2136664412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6542051, 0.8536347, -0.46838903)
+mesh = SubResource("BoxMesh_451ga")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1489554046]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.066, 0, 0)

@@ -35,3 +35,5 @@ textures/vram_compression/import_etc2_astc=true
 
 openxr/enabled=true
 shaders/enabled=true
+openxr/extensions/meta/headset_id=true
+openxr/extensions/meta/boundary_visibility=true
