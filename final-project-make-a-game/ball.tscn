@@ -1,28 +1,22 @@
 [gd_scene format=3 uid="uid://dtdnvfbn5bgff"]
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0xqwc"]
-friction = 0.5
-bounce = 0.7
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_gk6bx"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_451ga"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dqil3"]
-vertex_color_use_as_albedo = true
-vertex_color_is_srgb = true
-albedo_color = Color(0, 0, 1, 1)
+[sub_resource type="SphereShape3D" id="SphereShape3D_odrmi"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_f3bbu"]
-material = SubResource("StandardMaterial3D_dqil3")
 
-[node name="Ball" type="RigidBody3D" unique_id=858709991]
-physics_material_override = SubResource("PhysicsMaterial_0xqwc")
-continuous_cd = true
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_451ga"]
+albedo_color = Color(0, 1, 1, 1)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=376107130]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
-shape = SubResource("SphereShape3D_451ga")
-debug_color = Color(3.3691526e-06, 0.5900597, 0.7556815, 0.41960785)
+[node name="PickableObject" unique_id=1847940188 instance=ExtResource("1_gk6bx")]
+auto_translate_mode = 1
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2121511835]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+shape = SubResource("SphereShape3D_odrmi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="1" unique_id=1119341304]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 mesh = SubResource("SphereMesh_f3bbu")
+surface_material_override/0 = SubResource("StandardMaterial3D_451ga")

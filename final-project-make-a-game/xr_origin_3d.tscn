@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://b1rw8qrvcjyph"]
+
+[ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="1_qxkev"]
+[ext_resource type="PackedScene" uid="uid://16colgxrw27d" path="res://addons/godot-xr-tools/hands/model/Hand_low_L.gltf" id="2_i8lb1"]
+[ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="3_o2y4m"]
+[ext_resource type="PackedScene" uid="uid://cjrac51wst3tu" path="res://addons/godot-xr-tools/hands/model/Hand_low_R.gltf" id="4_nkf4f"]
+[ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="5_u055a"]
+[ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="6_kmt6x"]
+
+[node name="XROrigin3D" type="XROrigin3D" unique_id=1751672486]
+auto_translate_mode = 1
+
+[node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=690038915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19852507, 0.050657272)
+rotation_order = 0
+
+[node name="LeftHand" type="XRController3D" parent="." unique_id=2020045569]
+auto_translate_mode = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2596779, 0)
+tracker = &"left_hand"
+pose = &"grip"
+show_when_tracked = true
+
+[node name="MovementDirect" parent="LeftHand" unique_id=2128313567 instance=ExtResource("1_qxkev")]
+
+[node name="Hand_low_L" parent="LeftHand" unique_id=992049581 instance=ExtResource("2_i8lb1")]
+
+[node name="FunctionPickup" parent="LeftHand" unique_id=996639660 instance=ExtResource("3_o2y4m")]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="RightHand" type="XRController3D" parent="." unique_id=608280966]
+auto_translate_mode = 1
+tracker = &"right_hand"
+pose = &"grip"
+show_when_tracked = true
+
+[node name="Hand_low_R" parent="RightHand" unique_id=1486593568 instance=ExtResource("4_nkf4f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2596779, 0)
+
+[node name="MovementTurn" parent="RightHand" unique_id=297625566 instance=ExtResource("5_u055a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2596779, 0)
+turn_mode = 2
+
+[node name="FunctionPickup" parent="RightHand" unique_id=1847527346 instance=ExtResource("3_o2y4m")]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="PlayerBody" parent="." unique_id=1612890932 instance=ExtResource("6_kmt6x")]
+auto_translate_mode = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6682353, 0)
