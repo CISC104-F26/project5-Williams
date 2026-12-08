@@ -2,7 +2,12 @@
 
 [ext_resource type="Script" uid="uid://b0vjpabtxh46x" path="res://main.gd" id="1_glv2v"]
 [ext_resource type="PackedScene" uid="uid://dtdnvfbn5bgff" path="res://Ball.tscn" id="2_uu6xs"]
+[ext_resource type="Script" uid="uid://cjfu28jmrajlo" path="res://addons/godot-xr-tools/overrides/ground_physics_settings.gd" id="3_cm0pq"]
 [ext_resource type="PackedScene" uid="uid://b1rw8qrvcjyph" path="res://xr_origin_3d.tscn" id="3_r0du0"]
+
+[sub_resource type="Resource" id="Resource_r0du0"]
+script = ExtResource("3_cm0pq")
+metadata/_custom_type_script = "uid://cjfu28jmrajlo"
 
 [sub_resource type="Environment" id="Environment_uaq6j"]
 ambient_light_color = Color(1, 1, 1, 1)
@@ -17,14 +22,14 @@ size = Vector2(100, 100)
 size = Vector3(100, 1, 100)
 
 [sub_resource type="BoxMesh" id="BoxMesh_uaq6j"]
-size = Vector3(1, 20, 20)
+size = Vector3(1, 11.155273, 20)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f3bbu"]
 albedo_color = Color(1, 0, 0, 1)
 metallic = 0.49
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_451ga"]
-size = Vector3(1, 20, 20)
+size = Vector3(1, 14.888123, 20)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r0du0"]
 albedo_color = Color(0.77558625, 0.44454414, 1, 1)
@@ -37,6 +42,28 @@ material = SubResource("StandardMaterial3D_r0du0")
 [node name="Main" type="Node3D" unique_id=234195633]
 script = ExtResource("1_glv2v")
 
+[node name="XROrigin3D" parent="." unique_id=1751672486 instance=ExtResource("3_r0du0")]
+
+[node name="XRCamera3D" parent="XROrigin3D" index="0" unique_id=690038915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3783783, 0.050657272)
+
+[node name="LeftHand" parent="XROrigin3D" index="1" unique_id=2020045569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24258792, 0)
+
+[node name="MovementDirect" parent="XROrigin3D/LeftHand" index="0" unique_id=2128313567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.017089963, 0)
+max_speed = 20.0
+
+[node name="Hand_low_L" parent="XROrigin3D/LeftHand" index="1" unique_id=992049581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.017089963, 0)
+
+[node name="MovementTurn" parent="XROrigin3D/RightHand" parent_id_path=PackedInt32Array(1751672486, 608280966) index="1" unique_id=297625566]
+turn_mode = 1
+
+[node name="PlayerBody" parent="XROrigin3D" index="3" unique_id=1612890932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+physics = SubResource("Resource_r0du0")
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=252010058]
 environment = SubResource("Environment_uaq6j")
 
@@ -47,7 +74,7 @@ shadow_enabled = true
 [node name="Floor" type="StaticBody3D" parent="." unique_id=758976507]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=211343381]
-transform = Transform3D(0.99551463, 0, 0, 0, 0.99551463, 0, 0, 0, 0.99551463, -0.0025981665, 0.0050738454, -0.00168281)
+transform = Transform3D(0.99551463, 0, 0, 0, 0.99551463, 0, 0, 0, 0.99551463, 0, 0, 0)
 mesh = SubResource("PlaneMesh_451ga")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1598287959]
@@ -56,26 +83,30 @@ rotation_order = 0
 shape = SubResource("BoxShape3D_uaq6j")
 
 [node name="Wall" type="MeshInstance3D" parent="." unique_id=74105220]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.112388134, 1.6580031, -36.428703)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.112388134, 5.4158516, -36.397713)
 mesh = SubResource("BoxMesh_uaq6j")
 surface_material_override/0 = SubResource("StandardMaterial3D_f3bbu")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Wall" unique_id=1050658359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0309906, 0.66451454, 1.7881393e-07)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall/StaticBody3D" unique_id=1204802521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5559387, 0)
 shape = SubResource("BoxShape3D_451ga")
 
 [node name="Table" type="MeshInstance3D" parent="." unique_id=671953649]
-transform = Transform3D(1.565, 0, 0, 0, 1.597, 0, 0, 0, 0.5, -0.084952, 0.8354458, -11.02381)
+transform = Transform3D(1.565, 0, 0, 0, 1.597, 0, 0, 0, 0.5, -0.084952, 0.8354458, -13.358441)
 mesh = SubResource("BoxMesh_451ga")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Table" unique_id=364575851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0071525574)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Table/StaticBody3D" unique_id=1535867746]
 shape = SubResource("BoxShape3D_f3bbu")
 
 [node name="PickableObject" parent="." unique_id=1847940188 instance=ExtResource("2_uu6xs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0025625601, 0.16415966, -0.029073238)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0025625601, 1.6880198, -13.375466)
 rotation_order = 0
 
-[node name="XROrigin3D" parent="." unique_id=1751672486 instance=ExtResource("3_r0du0")]
+[editable path="XROrigin3D"]
+[editable path="PickableObject"]

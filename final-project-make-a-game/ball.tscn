@@ -10,7 +10,6 @@
 albedo_color = Color(0, 1, 1, 1)
 
 [node name="PickableObject" unique_id=1847940188 instance=ExtResource("1_gk6bx")]
-auto_translate_mode = 1
 
 [node name="CollisionShape3D" parent="." index="0"]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
