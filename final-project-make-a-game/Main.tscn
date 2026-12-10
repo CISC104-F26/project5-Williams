@@ -121,14 +121,15 @@ shape = SubResource("BoxShape3D_f3bbu")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0025625601, 1.6880198, -13.375466)
 rotation_order = 0
 
-[node name="Marker3D" type="Marker3D" parent="." unique_id=813739229]
+[node name="ballrespawn" type="Marker3D" parent="." unique_id=813739229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.054631382, 1.6576089, -13.345752)
 
-[node name="button" type="Area3D" parent="." unique_id=1519822542 node_paths=PackedStringArray("ball_to_respawn", "spawn_point")]
+[node name="button" type="Area3D" parent="." unique_id=409986192 node_paths=PackedStringArray("ball_to_respawn", "spawn_point")]
 transform = Transform3D(1, 0, 0, 0, 0.6953982, 0, 0, 0, 1, -0.45250988, 1.6612858, -13.324103)
 script = ExtResource("5_fos0i")
 ball_to_respawn = NodePath("../PickableObject")
-spawn_point = NodePath("../Marker3D")
+spawn_point = NodePath("../ballrespawn")
+ball_scene = ExtResource("2_uu6xs")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="button" unique_id=2138069959]
 transform = Transform3D(1, 0, 0, 0, 0.3734247, 0, 0, 0, 1, 0, 0, 0)
@@ -137,6 +138,8 @@ mesh = SubResource("CylinderMesh_uaq6j")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="button" unique_id=1079510481]
 transform = Transform3D(1, 0, 0, 0, 0.4021588, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("CylinderShape3D_f3bbu")
+
+[connection signal="mouse_entered" from="button" to="button" method="_on_mouse_entered"]
 
 [editable path="XROrigin3D"]
 [editable path="PickableObject"]

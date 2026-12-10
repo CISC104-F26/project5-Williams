@@ -3,10 +3,21 @@
 [ext_resource type="Script" uid="uid://bwcpgjg0v0b6q" path="res://left_hand.gd" id="1_i8lb1"]
 [ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="1_qxkev"]
 [ext_resource type="PackedScene" uid="uid://16colgxrw27d" path="res://addons/godot-xr-tools/hands/model/Hand_low_L.gltf" id="2_i8lb1"]
+[ext_resource type="Script" uid="uid://cjfu28jmrajlo" path="res://addons/godot-xr-tools/overrides/ground_physics_settings.gd" id="2_o2y4m"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="3_o2y4m"]
 [ext_resource type="PackedScene" uid="uid://cjrac51wst3tu" path="res://addons/godot-xr-tools/hands/model/Hand_low_R.gltf" id="4_nkf4f"]
 [ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="5_u055a"]
 [ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="6_kmt6x"]
+
+[sub_resource type="Resource" id="Resource_uaq6j"]
+script = ExtResource("2_o2y4m")
+metadata/_custom_type_script = "uid://cjfu28jmrajlo"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_uaq6j"]
+radius = 0.05
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_451ga"]
+radius = 0.05
 
 [node name="XROrigin3D" type="XROrigin3D" unique_id=1751672486]
 
@@ -14,8 +25,11 @@
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19852507, 0.050657272)
 rotation_order = 0
 
+[node name="PlayerBody" parent="XRCamera3D" unique_id=1612890932 instance=ExtResource("6_kmt6x")]
+physics = SubResource("Resource_uaq6j")
+
 [node name="LeftHand" type="XRController3D" parent="." unique_id=2020045569]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4568206, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.50035167, 0)
 tracker = &"left_hand"
 pose = &"grip"
 show_when_tracked = true
@@ -30,13 +44,19 @@ transform = Transform3D(1, 0, 0, 0, 1.340992, 0, 0, 0, 1, 0, 0.28465378, 0)
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
 visible = false
 
-[node name="RayCast3D" type="RayCast3D" parent="LeftHand" unique_id=1852139371]
-transform = Transform3D(1, 0, 0, 0, 1.3272138, 0, 0, 0, 1, 0, 0, 0)
+[node name="Area3D" type="Area3D" parent="LeftHand" unique_id=197694823 groups=["movement_providers", "player_body", "vr_hand"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26132625, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftHand/Area3D" unique_id=1201392792]
+shape = SubResource("SphereShape3D_uaq6j")
+
+[node name="RayCast3D" type="RayCast3D" parent="LeftHand" unique_id=3471992]
+transform = Transform3D(1, 0, 0, 0, 1.1430589, 0, 0, 0, 1, 0, 0.30207166, 0)
 target_position = Vector3(0, 0, -5)
 collide_with_areas = true
 
 [node name="RightHand" type="XRController3D" parent="." unique_id=608280966]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19719079, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19578333, 0)
 tracker = &"right_hand"
 pose = &"grip"
 show_when_tracked = true
@@ -52,4 +72,7 @@ turn_mode = 2
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
 visible = false
 
-[node name="PlayerBody" parent="." unique_id=1612890932 instance=ExtResource("6_kmt6x")]
+[node name="Area3D" type="Area3D" parent="RightHand" unique_id=1470845358 groups=["movement_providers", "player_body", "vr_hand"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightHand/Area3D" unique_id=2010324970]
+shape = SubResource("SphereShape3D_451ga")
